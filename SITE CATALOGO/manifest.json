@@ -1,0 +1,20 @@
+{
+  "name": "Yaakov App",
+  "short_name": "Yaakov",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#111111",
+  "theme_color": "#ffcc00",
+  "icons": [
+    {
+      "src": "Icones/icone 192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "Icones/icone 512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

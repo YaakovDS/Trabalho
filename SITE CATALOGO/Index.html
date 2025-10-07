@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yaakov</title>
+  <style>
+    body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+    }
+    img {
+    max-width: 100%;
+    height: auto;
+    } 
+
+    h1 {
+      color: #ffcc00;
+      margin: 30px 0 10px;
+      text-align: left;
+      padding-left: 40px;
+    }
+
+    /* ======== ESTILO GALERIA ======== */
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 20px 40px;
+    }
+
+    .galeria img {
+      width: 100%;
+      aspect-ratio: 16 / 9; /* Mantém o formato padrão tipo Netflix */
+      object-fit: cover;    /* Preenche sem distorcer */
+      border-radius: 8px;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+
+    .galeria img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px rgba(255, 204, 0, 0.5);
+    }
+
+    /* ======== POPUP ======== */
+    .popup {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.8);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      backdrop-filter: blur(4px);
+    }
+
+    .popup-content {
+      background: #222;
+      padding: 25px;
+      border-radius: 12px;
+      max-width: 600px;
+      text-align: left;
+      color: #fff;
+      position: relative;
+      box-shadow: 0 0 25px rgba(0,0,0,0.6);
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .popup-content h2 {
+      margin-top: 0;
+      color: #ffcc00;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 24px;
+      cursor: pointer;
+      color: red;
+      transition: 0.2s;
+    }
+
+    .close-btn:hover {
+      transform: scale(1.2);
+    }
+  </style>
+
+  <!-- Manifest -->
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Meta para tela cheia em PWA -->
+  <meta name="theme-color" content="#ffcc00">
+
+  <!-- Service Worker -->
+
+  <script>
+    self.addEventListener("install", () => {
+  console.log("Service Worker instalado");
+});
+
+self.addEventListener("fetch", (event) => {
+  // Aqui você pode adicionar lógica de cache
+});
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./service-worker.js')
+      .then(() => console.log('Service Worker registrado'))
+      .catch(err => console.log('Erro no Service Worker:', err));
+  }
+  </script>
+</head>
+<body>
+
+  <!-- ================= ANIMES ================= -->
+  <h1>ANIMES:</h1>
+  <div class="galeria">
+    <img src="Imagens animes/Another.avif" alt="Another" onclick="abrirPopup('another')">
+    <img src="Imagens animes/Beyblade.jpg" alt="Beyblade" onclick="abrirPopup('beyblade')">
+    <img src="Imagens animes/Black clover.jpg" alt="Black Clover" onclick="abrirPopup('blackclover')">
+    <img src="Imagens animes/blue lock.avif" alt="Blue Lock" onclick="abrirPopup('bluelock')">
+    <img src="Imagens animes/DBZ.jpg" alt="DBZ" onclick="abrirPopup('dbz')">
+    <img src="Imagens animes/Dragon-Ball-Super.jpg" alt="Dragon Ball Super" onclick="abrirPopup('dbs')">
+    <img src="Imagens animes/Death Note.jpg" alt="Death Note" onclick="abrirPopup('deathnote')">
+    <img src="Imagens animes/Demon slayer.jpg" alt="Demon Slayer" onclick="abrirPopup('demonslayer')">
+    <img src="Imagens animes/Hellsing.avif" alt="Hellsing" onclick="abrirPopup('hellsing')">
+    <img src="Imagens animes/Hunter-x-Hunter.jpg" alt="Hunter x Hunter" onclick="abrirPopup('hxh')">
+    <img src="Imagens animes/kaiju-no-8-.jpg" alt="Kaiju No. 8" onclick="abrirPopup('kaiju')">
+    <img src="Imagens animes/Kuroko.webp" alt="Kuroko no Basket" onclick="abrirPopup('kuroko')">
+    <img src="Imagens animes/Nanatsu.jpg" alt="Nanatsu no Taizai" onclick="abrirPopup('nanatsu')">
+    <img src="Imagens animes/Naturo.jpg" alt="Naruto" onclick="abrirPopup('naruto')">
+    <img src="Imagens animes/Naruto Shippuden.jpg" alt="Naruto Shippuden" onclick="abrirPopup('narutoshippuden')">
+    <img src="Imagens animes/One Piece.jpg" alt="One Piece" onclick="abrirPopup('onepiece')">
+    <img src="Imagens animes/Record_of_Ragnarok_pic.webp" alt="Record of Ragnarok" onclick="abrirPopup('ragnarok')">
+    <img src="Imagens animes/Solo leveling.webp" alt="Solo Leveling" onclick="abrirPopup('sololeveling')">
+    <img src="Imagens animes/Tokyo ghoul.webp" alt="Tokyo Ghoul" onclick="abrirPopup('tokyoghoul')">
+    <img src="Imagens animes/Tokyo revenge.webp" alt="Tokyo Revengers" onclick="abrirPopup('tokyorevengers')">
+    <img src="Imagens animes/baki-1.webp" alt="Baki" onclick="abrirPopup('baki')">
+    <img src="Imagens animes/arcane.webp" alt="Arcane" onclick="abrirPopup('arcane')">
+    <img src="Imagens animes/Jujutsu.avif" alt="Jujutsu Kaisen" onclick="abrirPopup('jujutsu')">
+  </div>
+
+  <!-- ================= SÉRIES ================= -->
+  <h1>SÉRIES:</h1>
+  <div class="galeria">
+    <img src="Imagens séries/vikings-1.jpg" alt="Vikings" onclick="abrirPopup('vikings')">
+    <img src="Imagens séries/The Witcher.jpg" alt="The Witcher" onclick="abrirPopup('witcher')">
+    <img src="Imagens séries/suits-wallpaper.webp" alt="Suits" onclick="abrirPopup('suits')">
+    <img src="Imagens séries/squid-game-round-6-.jpeg" alt="Squid Game" onclick="abrirPopup('squidgame')">
+    <img src="Imagens séries/Stranger Things.png" alt="stranger things" onclick="abrirPopup('stranger')">
+    <img src="Imagens séries/olympo.jpg" alt="Olympo" onclick="abrirPopup('olympo')">
+    <img src="Imagens séries/casa-de-papel.jpg" alt="La Casa de Papel" onclick="abrirPopup('lacasa')">
+    <img src="Imagens séries/alice-in-borderland.jpg" alt="Alice in Borderland" onclick="abrirPopup('alice')">
+  </div>
+
+  <!-- ================= POPUPS ================= -->
+  <!-- Exemplo (repete para cada um) -->
+  <div id="another" class="popup">
+    <div class="popup-content">
+      <span class="close-btn" onclick="fecharPopup('another')">&times;</span>
+      <h2>Another</h2>
+      <p>Aquela turma da escola guardava um segredo proibido de se contar... Na primavera de 1998, quando o Sakakibara (15 anos) foi transferido para a Escola de Ensino Fundamental Yomiyama do Norte, ele sentiu que uma sensação estranha pairando no ar, ele parecia como um temor por parte de seus colegas. Até então, o Kouichi é atraído por uma garota misteriosa chamada Mei Misaki. Ele tenta se aproximar dela para desvendar um pouco daquele seu mistério, mas conforme ele se aproxima de um desastre que ele jamais imaginou ocorrer! O que há de errado neste "mundo"?!</p>
+    </div>
+  </div>
+
+  <div id="beyblade" class="popup">
+    <div class="popup-content">
+      <span class="close-btn" onclick="fecharPopup('beyblade')">&times;</span>
+      <h2>Beyblade</h2>
+      <p>Anime sobre batalhas emocionantes com piões que possuem espíritos lendários.</p>
+    </div>
+  </div>
+  
+  <div id="blackclover" class="popup">
+    <div class="popup-content">
+      <span class="close-btn" onclick="fecharPopup('blackclover')">&times;</span>
+      <h2>Black Clover</h2>
+      <p>Num mundo onde magia é tudo, Asta e Yuno são abandonados em uma igreja no mesmo dia. Embora Yuno possua poderes mágicos exclusivos, Asta é a única pessoa do mundo todo desprovida desse dom. Aos quinze anos, ambos recebem grimórios - livros mágicos que amplificam os poderes dos detentores. Asta recebe um raro grimório de antimagia, capaz de negar e repelir os feitiços do oponente. Dois opostos que nutrem uma rivalidade amigável, Yuno e Asta estão prontos para enfrentar os desafios mais difíceis para conquistar seu sonho em comum: tornar-se o Rei dos Feiticeiros. Desistir não é opção!</p>
+    </div>
+  </div>
+ 
+  <div id="bluelock" class="popup">
+    <div class="popup-content">
+      <span class="close-btn" onclick="fecharPopup('bluelock')">&times;</span>
+      <h2>Blue Lock</h2>
+      <p>Após sofrer um vexame na Copa do Mundo de 2018, a seleção japonesa sofre para se recompor. Falta ao tempo um artilheiro, uma estrela capaz de guiá-los à vitória. Com o intuito de criar um atacante com fome de bola e sede de vitória, capaz de virar jogos tidos como impossíveis, a Confederação Japonesa de Futebol reúne 300 dos melhores jogadores de base do país em um só lugar. Centenas de jovens vão se enfrentar numa batalha de músculos e de egos para provar que são os melhores./p>
+    </div>
+  </div>
+  
+  <div id="dbz" class="popup">
+    <div class="popup-content">
+      <span class="close-btn" onclick="fecharPopup('dbz')">&times;</span>
+      <h2>Dragon Ball Z</h2>
+      <p>Goku — o guerreiro mais forte do planeta — é tudo que resta para proteger a humanidade de vilões dos cantos mais escuros do espaço. Junto dos Guerreiros Z, Goku viaja por mundos distantes em busca dos poderes mágicos das sete Esferas do Dragão! </p>
+    </div>
+  </div>
+ 
+  <div id="dbs" class="popup">
+    <div class="popup-content">
+      <span class="close-btn" onclick="fecharPopup('dbs')">&times;</span>
+      <h2>Dragon Ball Super</h2>
+      <p>18 anos depois, temos uma nova saga de Dragon Ball pelas mãos de seu criador, Akira Toriyama. Após a derrota de Majin Buu, Goku arranja um novo emprego como... fazendeiro de nabos? Agora que a Terra está em paz, nossos heróis levam vidas mundanas, mas não por muito tempo. Longe dali, Beerus, o poderoso Deus da Destruição, recebe uma profecia de que encontrará seu fim nas mãos de um ser ainda mais poderoso, e sua busca pelo Deus dos Saiya-jins o traz para a Terra. Será que Goku e seus amigos conseguirão derrotar seu mais poderoso inimigo até então? </p>
+    </div>
+  </div>
+   
+  <div id="deathnote" class="popup">
+    <div class="popup-content">
+      <span class="close-btn" onclick="fecharPopup('deathnote')">&times;</span>
+      <h2>Death Note</h2>
+      <p>O jovem estudante Light Yagami achar um caderno com poderes sobrenaturais, chamado Death Note, no qual era possível matar uma pessoa apenas escrevendo seu nome no caderno. Quando o descobre, Light tenta eliminar todos os criminosos do mundo e dar à sociedade um mundo livre do mal. Mas seus planos começam a sair de rumo quando o detetive L resolver contrariar Light.  </p>
+  </div>
+  </div>
+  
+ <div id="demonslayer" class="popup">
+    <div class="popup-content">
+      <span class="close-btn" onclick="fecharPopup('demonslayer')">&times;</span>
+      <h2>Demon Slayer</h2>
+      <p>Japão, era Taisho. Tanjiro, um jovem bondoso que ganha a vida vendendo carvão, descobre que sua família foi massacrada por um demônio. E pra piorar, Nezuko, sua irmã mais nova e única sobrevivente, também foi transformada num demônio. Arrasado com esta sombria realidade, Tanjiro decide se tornar um matador de demônios para fazer sua irmã voltar a ser humana, e para matar o demônio que matou sua família. Um triste conto sobre dois irmãos, onde os destinos dos humanos e dos demônios se entrelaçam, começa agora.</p>
+    </div>
+  </div>
+
+   <div id="hellsing" class="popup">
+    <div class="popup-content">
+      <span class="close-btn" onclick="fecharPopup('hellsing')">&times;</span>
+      <h2>Hellsing</h2>
+      <p>O vampiro Arucard e sua serva, Seras Victoria, protegem o Império Britânico de ghouls e malucos satânicos. Juntos, eles caçam as sombras como uma sinistra força do bem... e, essa noite, as ruas da Inglaterra fluirão com o sangue de sua presa maligna.</p>
+    </div>
+  </div>
+  
+  <div id="hxh" class="popup">
+    <div class="popup-content">
+      <span class="close-btn" onclick="fecharPopup('hxh')">&times;</span>
+      <h2>Hunter x Hunter</h2>
+      <p>Monstros amedrontadores, criaturas exóticas, riquezas vastas, tesouros misteriosos, terras vis e terras inexploradas... Gon parte em uma aventura para se tornar um caçador profissional que arriscou a própria vida em busca do desconhecido. Pelo caminho, ele conhece outros participantes da Prova dos Caçadores: Kurapika, Leorio e Killua. Será que será capaz de vencer os grandes desafios da Prova de Caçadores e se tornar o melhor do mundo? Esta jornada selvagem e épica está prestes a começar!!</p>
+    </div>
+  </div>
+
+  <div id="kaiju" class="popup">
+    <div class="popup-content">
+      <span class="close-btn" onclick="fecharPopup('kaiju')">&times;</span>
+      <h2>Kaiju 8</h2>
+      <p>8 é uma das séries de mangá mais populares publicadas na Shonen Jump+ nos últimos anos — uma mistura refrescante de ação, comédia e aventura. Enquanto os leitores atuavam em conexões entre Kaiju No. 8 e séries como Attack on Titan, Chainsaw Man e One-Punch Man, logo os fãs se apaixonaram por seus elementos únicos, estilo de arte e com seu protagonista. Logo o manga se tornou um fenômeno global. Nos primeiros seis meses, mais de 550.000 cópias estavam em circulação. Em março de 2023, mais de 11 milhões de cópias estavam em circulação. Quando o estúdio de animação Production IG anunciou que estava desenvolvendo uma série de anime sob supervisão do Studio khara, os fãs ficaram ansiosos para ver a série adaptada nas telinhas. A história gira em torno de Kafka Hibino, um homem de 32 anos que pretende entrar nas Forças de Defesa e cumprir a promessa com sua amiga de infância, Mina Ashiro. Ele faz amizade com seu novo colega de trabalho Reno Ichikawa, enquanto limpa os restos de Kaijus, e a determinação dele em entrar nas Forças de Defesa inspira Kafka a cumprir sua promessa de infância e passar no exame de admissão para ficar ao lado de Mina, protegendo a humanidade. Quando um pequeno Kaiju entra dentro de Kafka, ele ganha uma força sobre-humana e poderes suficientes para lutar com os Kaiju. Ele trabalhou para conquistar a confiança de seus colegas humanos, derrotando Kaijus cada vez mais poderoso e mantendo o mundo seguro.</p>
+    </div>
+  </div>
+  
+  <div id="kuroko" class="popup">
+    <div class="popup-content">
+      <span class="close-btn" onclick="fecharPopup('kuroko')">&times;</span>
+      <h2>Kuroko no Basket</h2>
+      <p>O clube de basquete do Ginásio Teiko venceu três campeonatos seguidos com um grupo de cinco jogadores conhecidos como "A Geração Milagrosa". No entanto, além desses cinco havia um outro jogador reconhecido dentre eles, um sexto jogador fantasma. Um poderoso jogador, Taiga Kagami acaba de voltar dos Estados Unidos. Quando chega ao Colégio Seirin ele se encontra com um jovem extraordinário, Tetsuya Kuroko, que participou da Geração Milagrosa. Mas Kagami fica chocado ao saber que Kuroko, além de não ser um bom jogador de basquete, é péssimo!</p>
+    </div>
+  </div>
+  
+  <div id="nanatsu" class="popup">
+    <div class="popup-content">
+      <span class="close-btn" onclick="fecharPopup('nanatsu')">&times;</span>
+      <h2>Nanatsu no Taizai</h2>
+      <p>Em Nanatsu no Taizai, o Reino de Liones está sob o domínio dos Cavaleiros Sagrados, que capturaram o rei e impuseram sua tirania sobre o povo. A princesa Elizabeth Liones decide, então, pedir ajuda aos Sete Pecados Mortais, um grupo de cavaleiros que, no passado, foi acusado de conspirar contra a família real e acabou desertando. Agora, eles precisam se unir para recuperar o trono e desmascarar os verdadeiros traidores.</p>
+    </div>
+  </div>
+ 
+  <div id="naruto" class="popup">
+    <div class="popup-content">
+      <span class="close-btn" onclick="fecharPopup('naruto')">&times;</span>
+      <h2>Naruto</h2>
+      <p>Naruto é um anime baseado no mangá de mesmo nome escrito por Masashi Kishimoto. A série gira em torno das aventuras vividas por Naruto Uzumaki, um jovem órfão habitante da Aldeia da Folha que sonha em se tornar o quinto Hokage, o maior guerreiro e governante da vila. Ao se graduar como ninja, Naruto descobre que tem um demônio raposa selado dentro de si. Seu pai, o quarto Hokage, aprisionou a raposa no próprio filho quando a entidade ameaçava destruir a Aldeia da Folha, sacrificando assim a própria vida. Ao lado dos colegas, em especial Sakura, Sasuke e o mentor Kakashi Hatake, ele persegue a árdua missão de se tornar o maior ninja e deter aqueles que planejam fazer mal à sua cidade. O jovem trio que se forma quando Naruto está em busca de treinamento embarca em diversas missões para a aldeia e, durante o exame ninja, surge o vilão Orochimaru, um criminoso procurado.</p>
+    </div>
+  </div>
+
+  <div id="narutoshippuden" class="popup">
+    <div class="popup-content">
+      <span class="close-btn" onclick="fecharPopup('narutoshippuden')">&times;</span>
+      <h2>Naruto Shippuden</h2>
+      <p>Naruto Shippuden é a segunda parte do anime Naruto, que adapta a continuação do mangá original escrito por Masashi Kishimoto e consiste em 500 episódios ao todo. Ambientada dois anos após os eventos da série original, Shippuden acompanha o ninja adolescente Naruto e seus aliados. Naruto retorna a Aldeia da Folha (Konoha), depois de passar os últimos tempos treinando com um dos três ninjas lendários: Jiraiya. Sasuke fugiu da Aldeia da Folha para se juntar a Orochimaru e matar seu irmão, Itachi Uchiha. Enquanto isso, Akatsuki começa a recrutar demônios, tendo como primeiro alvo Gaara da Aldeia da Areia. Por sua vez, Naruto decide tentar convencer Sasuke a voltar para casa mais uma vez, mas encontrando o dobro de inimigos no caminho e tendo que conquistar o respeito da Aldeia à medida que a protege. Apesar de existir a possibilidade de paz, o destino da Aldeia da Folha corre perigo.</p>
+    </div>
+  </div>
+    
+  <div id="onepiece" class="popup">
+    <div class="popup-content">
+      <span class="close-btn" onclick="fecharPopup('onepiece')">&times;</span>
+      <h2>One Piece</h2>
+      <p>Embarque em uma jornada com One Piece. A épica série de anime criada pelo renomado Eiichiro Oda é um fã, cativando corações de fãs de várias gerações ao longo de seus 25 anos de existência. Esta aventura no alto-mar é repleta de amizades inabaláveis, batalhas pela liberdade e uma busca incessante pelos sonhos. Junte-se a Monkey D. Luffy e sua tripulação de piratas enquanto eles descobrem o verdadeiro significado de poder e justiça nesta grande era dos piratas. Monkey D. Luffy se recusa a deixar que qualquer pessoa ou coisa se interponha em seu caminho para se tornar o Rei dos Piratas. Com seus poderes elásticos de esticar, concedendo pela sobrenatural Fruta do Diabo, o jovem pirata determinado busca o lendário tesouro conhecido como One Piece. Ele traçará um curso pelas águas traiçoeiras da Grand Line e recrutará uma tripulação variada para reunir suas Piratas do Chapéu de Palha, um de cada vez. Este é um capitão que nunca lançará âncora até que ele e seus amigos alcancem todos os seus sonhos! One Piece se orgulha de ser uma série com mais de 1100 episódios. Atualmente no Arco Egghead, os Chapéus de Palha finalmente encontram o Dr. Vegapunk na Ilha Egghead, um evento há muito esperado. A Crunchyroll tem em seu catálogo todo episódio legendado. Além disso, One Piece tem 13 especiais para a TV e 15 filmes, com o último, One Piece Film Red, sendo o filme de maior bilheteria da franquia. One Piece é produzido pela Toei Animation.</p>
+    </div>
+  </div>    
+ 
+  <div id="ragnarok" class="popup">
+    <div class="popup-content">
+      <span class="close-btn" onclick="fecharPopup('ragnarok')">&times;</span>
+      <h2>Record of Ragnarok</h2>
+      <p>Em Record of Ragnarok, o Conselho de Deuses se reúne a cada 100 anos para decidir o destino da humanidade. Após 7 milhões de anos de História, esses seres mitológicos chegam à conclusão de que os humanos são um caso perdido ​​e que devem ser exterminados. No entanto, a valquíria Brunhild sugere dar a eles uma última chance de provar seu valor. Fica, assim, decretada a Batalha de Ragnarok, na qual 13 grandes representantes da espécie humana e 13 dos deuses mais poderosos se enfrentam até a morte, com a chance de a humanidade ser poupada se seu lado obtiver sete vitórias na competição. Para equilibrar as probabilidades, cada humano recebe a ajuda de uma valquíria que se transforma em uma poderosa arma chamada "Volund" – feita sob medida para seu estilo de luta, mas que corre o risco de perder a vida se o usuário for morto.</p>
+    </div>
+  </div>  
+
+  <div id="sololeveling" class="popup">
+    <div class="popup-content">
+      <span class="close-btn" onclick="fecharPopup('sololeveling')">&times;</span>
+      <h2>Solo Leveling</h2>
+      <p>Solo Leveling é uma aclamada adaptação em anime da web novel e webtoon de Chugong e DUBU, animada pelo estúdio A-1 Pictures. A história acompanha Sung Jinwoo, o “caçador mais fraco do mundo”, que foi escolhido por um misterioso “sistema” depois de sobreviver por pouco a um raid mortal em uma masmorra. O sistema permite que ele evolua além dos limites humanos, transformando-se de presa em predador, enquanto descobre a sombria verdade por trás das masmorras infestadas de monstros. A primeira temporada (12 episódios) estreou em 7 de janeiro de 2024, narrando a transformação de Jinwoo de um Caçador de nível E indefeso a uma força imparável. Solo Leveling 2ª Temporada -Ergam-se das Sombras- (13 episódios) eleva ainda mais os riscos à medida que Jinwoo domina suas habilidades de Necromante, comandando um exército de sombras enquanto esconde seu verdadeiro poder dos outros Caçadores. Sua missão final: salvar sua mãe e garantir o futuro de sua família. Dirigido por Shunsuke Nakashige e com trilha sonora poderosa de Hiroyuki SAWANO, o anime dá vida à ação icônica do webtoon. Com seu sistema de progressão viciante, batalhas de tirar o fôlego e conspirações sombrias, Solo Leveling se tornou um atrativo global entre os fãs de fantasia sombria e shounen repleto de ação.</p>
+    </div>
+  </div>  
+
+  <div id="tokyoghoul" class="popup">
+    <div class="popup-content">
+      <span class="close-btn" onclick="fecharPopup('tokyoghoul')">&times;</span>
+      <h2>Tokyo Ghoul</h2>
+      <p>Um novo e emocionante episódio se desenrola em Tóquio, apenas dois anos após o ataque a Anteiku. Contrariando um ressurgimento de ghouls, o CCG seleciona o jovem oficial Haise Sasaki para liderar uma equipe indisciplinada de humanos infundidos com poderes de ghouls. Conhecidos como o Esquadrão Quinx, eles cruzam a linha entre humanos e ghouls para libertar o mundo de sua ameaça mais assustadora. Mas ninguém disse que seria fácil. A caça vai começar!</p>
+    </div>
+  </div>  
+
+  <div id="tokyorevengers" class="popup">
+    <div class="popup-content">
+      <span class="close-btn" onclick="fecharPopup('tokyorevengers')">&times;</span>
+      <h2>Tokyo Revengers</h2>
+      <p>Takemichi Hanagaki é um desempregado que sobreviveu de bicos e está na fossa. Ele descobriu que Hinata Tachibana, sua primeira e última namorada, com quem namorou no fundamental, foi morta pela impiedosa Gangue Manji de Tóquio. No dia seguinte à notícia, ele está à beira da plataforma do trem e é empurrado pela multidão. Ele fecha os olhos se preparando para morrer, mas ao abrir, voltou no tempo para quando tinha 12 anos de idade. Agora que ele está na melhor época de sua vida, Takemichi decide se vingar de sua vida, salvando sua namorada e parando de fugir de si mesmo.</p>
+    </div>
+  </div>  
+
+  <div id="baki" class="popup">
+    <div class="popup-content">
+      <span class="close-btn" onclick="fecharPopup('baki')">&times;</span>
+      <h2>Baki</h2>
+      <p>Em Baki Hanma, após superar incontáveis ​​batalhas intensas contra inimigos poderosos, finalmente chegou a hora de Baki enfrentar seu pai, Yujiro Hanma, considerado a criatura mais forte da Terra. Antes da batalha, Baki escolhe Biscuit Oliva, também conhecido como Mr. Unchained, como um sparring apropriado. Oliva está atualmente encarcerado em uma prisão que abriga apenas os criminosos mais violentos. Visando seu treinamento, Baki acaba preso, precisando lutar, também, contra os outros lutadores que existem por lá.</p>
+    </div>
+  </div> 
+
+  <div id="arcane" class="popup">
+    <div class="popup-content">
+      <span class="close-btn" onclick="fecharPopup('arcane')">&times;</span>
+      <h2>Arcane</h2>
+      <p>Baseada no jogo League of Legends, Arcane é uma animação original da Netflix que explora as histórias de origem dos personagens de Piltover e Zaun. A trama central envolve a tecnologia mágica conhecida como Hextec, capaz de conceder a qualquer pessoa o controle sobre energia mística. Essa descoberta, no entanto, desencadeia um desequilíbrio entre os reinos, alimentando tensões sociais e políticas. Ao longo dos episódios, a série revela o desenvolvimento dos personagens, apresentando tanto figuras já conhecidas quanto novas adições ao universo da franquia. Em meio ao crescente conflito entre a próspera e utópica Piltover e o submundo decadente de Zaun, as irmãs Vi (Hailee Steinfeld) e Jinx (Ella Purnell) enfrentam dilemas pessoais e ideológicos. Enquanto convicções opostas e avanços tecnológicos moldam seus caminhos, a relação entre as duas se torna o cerne emocional da narrativa, destacando a luta entre lealdade, amor fraternal e escolhas que definem seu futuro.</p>
+    </div>
+  </div> 
+
+  <div id="jujutsu" class="popup">
+    <div class="popup-content">
+      <span class="close-btn" onclick="fecharPopup('jujutsu')">&times;</span>
+      <h2>Jujutsu Kaisen</h2>
+      <p>JUJUTSU KAISEN é um mangá escrito e ilustrado por Gege Akutami, serializado na Weekly Shonen Jump. Uma adaptação para anime foi lançada logo depois, com animação pelo estúdio MAPPA. Atualmente, já possui algumas temporadas, com a 1ª temporada (24 episódios) sendo seguida pelo aclamado filme prequela JUJUTSU KAISEN 0 e, em seguida, a 2ª temporada sendo lançada em julho de 2023. A série está disponível em versão legendada e dublada. Acompanhe o jovem Yuji Itadori nesta história de ação sombria e sobrenatural, enquanto ele treina as perigos artes dos Feiticeiros Jujutsu e explora o violento mundo das maldições! Yuji Itadori vem um dedo amaldiçoado para salvar um colega de turma e agora Ryomen Sukuna, um terrível e poderoso feiticeiro conhecido como o Rei das Maldições, habita na alma de Itadori. As maldições são terrores sobrenaturais criados a partir das emoções humanas negativas. Esta energia amaldiçoada pode ser usada como fonte de energia, tanto pelos Feiticeiros Jujutsu como pelos espíritos amaldiçoados. Guiado pelos Feiticeiros Jujutsu, Yuji Itadori junta-se à Escola Jujutsu de Tóquio, uma organização que enfrenta as maldições. Sob a liderança do professor Satoru Gojo, Itadori faz amizade com Megumi Fushiguro e Nobara Kugisaki, ambos alunos do primeiro ano.</p>
+    </div>
+  </div> 
+
+   <!-- Séries -->
+
+  <div id="vikings" class="popup">
+    <div class="popup-content">
+      <span class="close-btn" onclick="fecharPopup('vikings')">&times;</span>
+      <h2>Vikings</h2>
+      <p>Vikings segue a vida de Ragnar Lothbrok (Travis Fimmel), o maior guerreiro da sua era. Lider de seu bando, com seus irmãos e sua família, ele ascende ao poder e torna-se Rei da tribo dos vikings. Além de guerreiro implacável, Ragnar segue as tradições nórdicas e é devoto dos deuses. As lendas contam que ele descende diretamente de Odin, o deus da guerra. </p>
+    </div>
+  </div> 
+
+  <div id="witcher" class="popup">
+    <div class="popup-content">
+      <span class="close-btn" onclick="fecharPopup('witcher')">&times;</span>
+      <h2>The Witcher</h2>
+      <p>Em The Witcher, série original da Netflix, Geralt de Rivia (Henry Cavill) é um solitário caçador de monstros, que luta para encontrar seu lugar num mundo onde pessoas são mais crueis que criaturas. Mas seu caminho irá cruzar com duas figuras que mudarão sua vida: a feiticeira Yennefer de Vengerberg (Anya Chalotra) e a princesa poderosa Cintran Ciri (Freya Allan). A trama acompanha os três em linhas do tempo diferentes até que finalmente suas vidas são conectadas quando se juntam na Batalha de Sodden Hill contra os invasores de Nilfgaard. Ciri e Geralt estão conectados pelo destino mesmo sem saberem já que, antes mesmo dela nascer, ele havia cumprido uma tarefa para seus pais e como recompensa "recebeu" a jovem princesa, tendo seus caminhos conectados magicamente. Mas Geralt acaba ficando encarregado de ajudá-la a combater aqueles que querem destruir seu reino e, assim, impedir que seus poderes sejam corrompidos.</p>
+    </div>
+  </div> 
+
+  <div id="suits" class="popup">
+    <div class="popup-content">
+      <span class="close-btn" onclick="fecharPopup('suits')">&times;</span>
+      <h2>Suits</h2>
+      <p>Mike Ross (Patrick J. Adams) é um garoto que abandonou a faculdade de direito mas, brilhante como é, consegue uma entrevista com o respeitado Harvey Specter (Gabriel Macht), um dos melhores advogados de Manhattan. Quando percebe o talento nato e a memória fotográfica do garoto, Harvey o contrata e, juntos, eles formam uma dupla imbatível. Mesmo sendo um gênio, Mike ainda tem muito a aprender sobre o Direito. E mesmo sendo um advogado tão competente, Harvey irá aprender com sua nova dupla a ver seus clientes de outra maneira. A princípio, ambos mentem para que Mike possa trabalhar na firma Pearson Hardman, um escritório de advocacia com uma política de aceitar apenas ex-alunos da Escola de Direito de Harvard. Além da parceria no âmbito profissional, Harvey e Mike criam um forte laço de amizade um com o outro à medida em que resolvem novos casos todos os dias. Rachel Zane (Meghan Markle) é filha de um dos advogados mais influentes da cidade e, apesar de ter uma vaga garantida na empresa do pai, resolve trabalhar na Pearson Hardman, onde se aproxima de Mike e Harvey.</p>
+    </div>
+  </div> 
+
+  <div id="squidgame" class="popup">
+    <div class="popup-content">
+      <span class="close-btn" onclick="fecharPopup('squidgame')">&times;</span>
+      <h2>Round 6</h2>
+      <p>Round 6, série sul-coreana original da Netflix, acompanha um grupo de pessoas desesperadas por dinheiro que recebem um misterioso convite para participar de jogos competitivos inspirados em brincadeiras infantis. Sem saber qualquer coisa sobre o convite, centenas de pessoas comparecem ao local para participar do evento. Ao final do jogo, o vencedor poderá levar para casa um prêmio milionário e resolver todas as suas dívidas. Porém, o que eles não sabem é que os perdedores não saírão vivos desse jogo. Agora os competidores precisarão lutar para sobreviver a essa macabra disputa.</p>
+    </div>
+  </div> 
+
+ <div id="stranger" class="popup">
+    <div class="popup-content">
+      <span class="close-btn" onclick="fecharPopup('stranger')">&times;</span>
+      <h2>Stranger Things</h2>
+      <p>Situada no início dos anos 1980, Stranger Things se passa na cidade rural fictícia de Hawkins, Indiana. Como fachada, o laboratório da região realizava experimentos científicos para o Departamento de Energia Americano, quando na realidade, os pesquisadores ali investiram em experimentos com o paranormal e o sobrenatural, incluindo o uso de cobaias humanas. Não intencionalmente, eles criaram um portal para uma dimensão alternativa conhecida como Mundo Invertido, o que iria impactar a vida dos residentes da pequena cidade. Em 1983, quando Will Byers (Noah Schnapp), um menino de 12 anos, desaparece misteriosamente, o xerife Jim Hopper (David Harbour) inicia uma operação para encontrá-lo. Enquanto isso, Mike (Finn Wolfhard), Dustin (Gaten Matarazzo) e Lucas (Caleb McLaughlin), melhores amigos de Will, decidem procurá-lo por conta própria. Mas as investigações acabam levando o grupo em direção aos experimentos secretos do governo e a Eleven (Millie Bobby Brown), uma peculiar menina perdida na floresta. Assim como as crianças, a mãe Joyce Byers (Winona Ryder) está determinada e fará o impossível para rever o filho.</p>
+    </div>
+  </div> 
+
+  <div id="olympo" class="popup">
+    <div class="popup-content">
+      <span class="close-btn" onclick="fecharPopup('olympo')">&times;</span>
+      <h2>Olympo</h2>
+      <p>Olympo acompanha jovens atletas de um centro de treinamento de elite que não possuem escrúpulos para conseguir o que querem, seja no esporte ou na paixão</p>
+    </div>
+  </div> 
+
+  <div id="lacasa" class="popup">
+    <div class="popup-content">
+      <span class="close-btn" onclick="fecharPopup('lacasa')">&times;</span>
+      <h2>La Casa de Papel</h2>
+      <p>Na série La Casa de Papel, da Netflix, nove habilidosos ladrões (Nairóbi, Berlim, Tókyo, Rio, Helsinki, Oslo, Professor, Denver e Moscou) se trancam na Casa da Moeda da Espanha, com o ambicioso plano de realizar o maior roubo da história. Possuindo a meta de imprimir 2,4 bilhões de euros, a gangue precisará lidar com as dezenas de pessoas que foram mantidas reféns e com os agentes da força de elite da polícia, que farão de tudo para que a investida dos criminosos fracasse. No processo, novos conflitos passam a surgir, precisando o grupo se preocupar, além dos problemas com a força policial, com os problemas entre eles próprios, que passam a ameaçar a natureza da missão. O elenco é composto por Álvaro Morte, Úrsula Corberó, Itzar Ituño, Pedro Alonso, Alba Flores, Miguel Herrán, Jaime Lorente, Esther Acebo e outros.</p>
+    </div>
+  </div> 
+  
+  <div id="alice" class="popup">
+    <div class="popup-content">
+      <span class="close-btn" onclick="fecharPopup('alice')">&times;</span>
+      <h2>Alice in Borderland</h2>
+      <p>Baseada no mangá homônimo de Haro Aso, Alice in Borderland acompanha Ryohei Arisu (Kento Yamazaki), um jovem desempregado que passa boa parte do tempo jogando videogame. Certo dia, ele acorda e se depara com uma Tóquio completamente diferente do que está acostumado. Nessa estranha versão da cidade, Arisu e seus amigos viram personagens de um perigoso jogo e precisam seguir as regras para sobreviver. Tendo conhecido Usagi (Tao Tsuchiya), uma garota que se move sozinha na disputa, Arusi decide se juntar a ela para desvendar os segredos do novo mundo paralelo. Juntos, os dois se aventuram nessa Tóquio distópica e cheia de perigos na expectativa de descobrir o que está acontecendo. Enquanto adentram essa aventuram, eles descobrem segredos impensáveis e percebem que existe muito mais por trás de toda essa bizarra situação. Enquanto navegam por esse estranho novo mundo, as situações se tornam cada vez mais extremas e perigosa.</p>
+    </div>
+  </div> 
+  <!-- ⚠️ Aqui você repete o mesmo padrão para TODOS os outros animes e séries -->
+  <!-- Basta copiar a estrutura acima e trocar id, título e descrição -->
+
+  <script>
+    function abrirPopup(id) {
+      document.getElementById(id).style.display = "flex";
+    }
+
+    function fecharPopup(id) {
+      document.getElementById(id).style.display = "none";
+    }
+        // Fecha o popup clicando fora
+    window.onclick = function(e) {
+      const popups = document.querySelectorAll('.popup');
+      popups.forEach(p => {
+        if (e.target === p) p.style.display = 'none';
+      });
+    }
+    
+  </script>
+</body>
+
+</html>
